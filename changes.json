@@ -1,0 +1,510 @@
+{
+  "engine/index.html": {
+    "before": "d22aaee0bdc4306e0aa13f4e7f77cc06437870788c0a45dd79bd8f13825c3a69",
+    "after": "cff71dfcca3feb995b4f31b354e647933e26eaa30aa02cae7133027b260e2e2a",
+    "edits": [
+      [
+        211,
+        5,
+        "Zeta S"
+      ],
+      [
+        2189,
+        4,
+        "ZETA "
+      ],
+      [
+        2662,
+        4,
+        "ZETA"
+      ],
+      [
+        2797,
+        2,
+        "Zeta Space"
+      ],
+      [
+        20611,
+        2,
+        "Zeta Space"
+      ],
+      [
+        21089,
+        2,
+        "Zeta Space"
+      ],
+      [
+        21308,
+        2,
+        "Zeta Space"
+      ],
+      [
+        22889,
+        2,
+        "Zeta Space"
+      ],
+      [
+        26488,
+        4,
+        "ZETA"
+      ],
+      [
+        36463,
+        4,
+        "ZETA"
+      ]
+    ]
+  },
+  "engine/src/i18n/en.js": {
+    "before": "78357db1d82a8243fee4ce0bfe57856a95a4457aa79aa824357de873f761582c",
+    "after": "af20cda6dfe1b859aaf8ef2d00040890687c080592b2eb79a9c37c30dd99f623",
+    "edits": [
+      [
+        173,
+        4,
+        "ZETA"
+      ],
+      [
+        273,
+        5,
+        "Zeta S"
+      ],
+      [
+        356,
+        4,
+        "ZETA"
+      ],
+      [
+        4696,
+        4,
+        "ZETA"
+      ],
+      [
+        4789,
+        4,
+        "ZETA"
+      ],
+      [
+        24932,
+        4,
+        "Zeta"
+      ],
+      [
+        29813,
+        4,
+        "ZETA"
+      ]
+    ]
+  },
+  "engine/src/i18n/zh-CN.js": {
+    "before": "5dcbea85b04363629cff177ade266dccd643fb66b2d97f233f05d07a240699ae",
+    "after": "728b73b30c8303fbf14959d2908d85c632701f53e6752932c9e0db2fb321f8fb",
+    "edits": [
+      [
+        170,
+        73,
+        "Zeta Space',\n    'app.tagline': 'Zeta Space · 连续宇宙',\n    'app.name': 'Zeta S"
+      ],
+      [
+        309,
+        2,
+        "Zeta Space "
+      ],
+      [
+        3538,
+        5,
+        "Zeta S"
+      ],
+      [
+        3617,
+        5,
+        "Zeta S"
+      ],
+      [
+        17080,
+        4,
+        "Zeta Space"
+      ],
+      [
+        20583,
+        4,
+        "Zeta Space"
+      ]
+    ]
+  },
+  "engine/src/main.js": {
+    "before": "c6e675cd035566b0c93ffa4a6a29755d5be79e17a57bbf0d4585e9acb1d5b62d",
+    "after": "cffb463b35ec8ec4646dbb566a140c96a95b2bc1c349271ebbbcebd6fa4c3ce4",
+    "edits": [
+      [
+        12521,
+        9,
+        "Zeta Space 1.0.0"
+      ],
+      [
+        398890,
+        0,
+        "async "
+      ],
+      [
+        399320,
+        71,
+        "const present = nativeDisplay?.afterFrame(renderer.domElement, loadingCleared, frameNo);\n    if (present) await present"
+      ]
+    ]
+  },
+  "engine/src/photo-mode.js": {
+    "before": "6e9544b9459ebdfb731942a815ece2e1cd3169ae6e94905f7c90664a1f717cad",
+    "after": "944ba0116a331e5c6355724fe64353d041f7b669f3e13155c09e8cf624f9923a",
+    "edits": [
+      [
+        56123,
+        4,
+        "ZETA "
+      ]
+    ]
+  },
+  "platform/present.hpp": {
+    "before": "c7f4248b36d97cbd193e3e14f5247ca69e0113280f6c45eb8f2d51297616b871",
+    "after": "c04c81837b3fa6a10bec7ccce49e00c4af5cb2032c6fb47263c11db6aef04530",
+    "edits": [
+      [
+        36,
+        0,
+        "#ifdef WJM_NR\n#include \"neural.hpp\"\n#endif\n"
+      ],
+      [
+        113,
+        0,
+        "#ifdef WJM_NR\n    NeuralScene nr;\n    bool nrCut=true, nrReady=false;\n    unsigned processNR(const CallbackInfo& args){\n        const unsigned count=uint(args[3]);\n        if(count<1||count>2||!initialized||!midFrame||!nrReady||nr.failed||!nr.init())return 0;\n        nrReady=false;\n        auto& input=handle<Texture>(args[1]);\n        const auto nw=input.GetWidth(),nh=input.GetHeight();\n        if(!nw||!nh||nw>gpu.width||nh>gpu.height)return 0;\n        const bool scaled=nw!=gpu.width||nh!=gpu.height;\n        if(nr.scratch.image.res&&(nr.scratch.image.w!=nw||nr.scratch.image.h!=nh)){\n            gpu.flush();nr.clear();nrCut=true;\n        }\n        if(!nr.scratch.image.res)nr.scratch.allocate(gpu,nw,nh,wjm::HDR,\"WJM graded NR output\",-1,-1,true);\n        if(scaled&&!nr.small.image.res)nr.small.allocate(gpu,nw,nh,wjm::HDR,\"WJM scaled NR input\",-1,-1,true);\n        SharedImage& start=scaled?nr.small:upscaled;\n        // Dawn has already copied the SR result. Reuse that shared FP16 image\n        // for the graded input. Resources stay ordered on the same DIRECT queue.\n        fromEngine(input,start);\n        auto cmd=gpu.cmd();\n        auto* src=&start;\n        auto* dst=&nr.scratch;\n        unsigned completed=0;\n        for(unsigned layer=0;layer<count;layer++){\n            if(!nr.run(nr.slots[layer],cmd,src->image,dst->image,depth.image,motion.image,nrCut||boolean(args[4])))break;\n            ++completed;std::swap(src,dst);\n        }\n        start.common(cmd);nr.scratch.common(cmd);depth.common(cmd);motion.common(cmd);\n        gpu.submit();\n        if(completed){\n            auto& d=driver();auto enc=d.dev.CreateCommandEncoder();\n            src->copy(enc,handle<Texture>(args[2]),false);\n            const bool verify=completed==2&&known(args[5]);\n            if(verify)nr.scratch.copy(enc,handle<Texture>(args[5]),false);\n            auto commands=enc.Finish();d.queue.Submit(1,&commands);src->end();\n            if(verify)nr.scratch.end();\n            if(++nr.runs==1||nr.runs%300==0)trace(\"[SceneGPU] %llu frames, %llu evaluations\",nr.runs,nr.passes);\n        }\n        DX(cmd->Reset(gpu.active().memory.Get(),nullptr));\n        if(completed!=count){\n            gpu.flush();nr.clear();nrCut=true;\n            // If only the second pass failed, allow a clean single-pass retry.\n            if(completed==1)nr.failed=false;\n        }\n        return completed;\n    }\n#endif\n"
+      ],
+      [
+        3773,
+        5,
+        "Zeta S"
+      ],
+      [
+        4649,
+        0,
+        "\n#ifdef WJM_NR\n        nr.clear();nrReady=false;\n#endif\n        "
+      ],
+      [
+        5913,
+        0,
+        "#ifdef WJM_NR\n        nrCut=reset||stationary||last.reset!=0;\n#endif\n"
+      ],
+      [
+        6946,
+        0,
+        "#ifdef WJM_NR\n        nrReady=resolved;\n#endif\n"
+      ],
+      [
+        11789,
+        0,
+        "#ifdef WJM_NR\n        out.Set(\"nrFrames\",double(nr.runs));out.Set(\"nrPasses\",double(nr.passes));out.Set(\"nrFailed\",nr.failed);\n#endif\n"
+      ],
+      [
+        12237,
+        0,
+        "\n#ifdef WJM_NR\n        nr.close();\n#endif\n        "
+      ],
+      [
+        13208,
+        0,
+        "#ifdef WJM_NR\n        case 8:return Napi::Number::New(env,view.processNR(a));\n        case 9:if(view.initialized){view.gpu.flush();view.nr.clear();view.nrReady=false;view.nrCut=true;}break;\n#endif\n"
+      ]
+    ]
+  },
+  "platform/window.hpp": {
+    "before": "10ecde3b214e7e0aefad99b5a75c967e4a45a46877d9a5c223584b86b4cafd20",
+    "after": "7b23df14a4826e7cb0b082541ffbe48441b7fa61f238ee9cbe97d3412d1bd8cc",
+    "edits": [
+      [
+        4183,
+        4,
+        "ZETA "
+      ],
+      [
+        10068,
+        3,
+        "Zeta"
+      ],
+      [
+        10663,
+        5,
+        "Zeta S"
+      ],
+      [
+        13632,
+        5,
+        "Zeta S"
+      ]
+    ]
+  },
+  "runtime/dx12.mjs": {
+    "before": "e859babf47ac3063d917c0c4ba7b41039cfdd373eb289215fd887c5771af88d5",
+    "after": "2a557ca3893c5e781b24a4d1609824c73792607faf6b7ccdb984794740571226",
+    "edits": [
+      [
+        291,
+        7,
+        "directRequested=!process.argv.includes('--no-dlss5')&&\n  (process.argv.includes('--nr-gpu')||!['--scene-nr','--nr-double','--nr-renodx'].some(flag=>process.argv.includes(flag)));\nlet renderer;\nif(directRequested)try{renderer=require('./wjm-nr.node')}\ncatch(error){console.warn('[SceneGPU] Optional renderer unavailable, using wjm.node:',error.message)}\nexport const directNR=!!renderer;\nexport const native=renderer??"
+      ]
+    ]
+  },
+  "runtime/hud.mjs": {
+    "before": "04acfe4e67493e8a934361164e2ab4512382874a9aba4ea5a9d3a9f6f8804951",
+    "after": "c658299e509baf4d2b11e8bd63c3490ce302382c3ea3e0fdd532811fd198ac75",
+    "edits": [
+      [
+        2562,
+        0,
+        "  changeNR(step,resolution=false){\n    const nr=this.display.nr;\n    if(!nr?.setMode)return;\n    if(resolution){\n      nr.setMode(nr.layers,nr.limit?0:720);\n      this.win.localStorage.setItem('wjm.nrResolution',String(Number(!!nr.limit)));\n    }else{\n      nr.setMode((nr.layers+step+3)%3);\n      this.win.localStorage.setItem('wjm.nrLayers',String(nr.layers));\n    }\n    this.changed=true;\n    return nr.layers;\n  }\n"
+      ],
+      [
+        3884,
+        0,
+        "    const nr=this.display.nr,available=nr?.setMode&&s.srSupported;\n    const mode=available?['关闭','单层','双层'][nr.layers]+(nr.layers&&!s.quality?' · 需开启超分':''):\n      this.display.nrError?'不可用':this.display.renodx||nr?'外部模式':s.srSupported?'已禁用':'不支持';\n"
+      ],
+      [
+        4271,
+        0,
+        "      ['DLSS 5 神经渲染',mode,available?step=>this.changeNR(step):null],\n      ['DLSS 5 处理分辨率',available?(nr.limit?nr.limit+'p 上限':'跟随输出'):'—',available?step=>this.changeNR(step,true):null],\n"
+      ],
+      [
+        9687,
+        0,
+        "    if(code==='F10'&&this.display.nr?.setMode&&this.data.srSupported){\n      if(pressed&&!repeat){\n        const layers=this.changeNR(1);\n        this.toast('NR   /   '+['关闭','单层','双层'][layers]+(layers&&!this.data.quality?'    请开启 DLSS 超分':'')+'    [F10] 切换',1800);\n      }\n      return true;\n    }\n"
+      ],
+      [
+        14416,
+        4,
+        "ZETA "
+      ],
+      [
+        15056,
+        28,
+        "Deep Space  ·  Eray114514     /     wjm-space  ·  wjmdd"
+      ],
+      [
+        24224,
+        51,
+        "const info=this.display.nrInfo?.();\n    this.rect(x,26,360,(flight?99:69)+(info?27:0),'rgba(2,10,20,.79)');\n    if(info)this.text(info,x+17,flight?131:103,14,ice,'left',ui,400,329"
+      ],
+      [
+        26591,
+        4,
+        "ZETA "
+      ]
+    ]
+  },
+  "runtime/main.mjs": {
+    "before": "077a8fa3d75f5f0602a45c3076e77fd5755f9cd3fc531b0e5de19302ba193262",
+    "after": "16d01eea50ba69874c980edad2eb360ae66cae64a51f25c6d9e136642e41189d",
+    "edits": [
+      [
+        3582,
+        25,
+        "const flags=process.argv.slice(1).filter(v=>/^--(?:scene-nr|nr-renodx|nr-gpu|nr-double|nr-async|no-dlss5|nr-height=\\d{3,4})$/.test(v));\n      spawn(process.execPath,flags"
+      ],
+      [
+        5381,
+        0,
+        "\n    nrLayers:number('nrLayers',1,2),nrResolution:number('nrResolution',0,1),"
+      ]
+    ]
+  },
+  "runtime/pack.mjs": {
+    "before": "dd878b9225e21d42bdb721238a855ee32c8ebc9be8f932dba6dad7261ceee42c",
+    "after": "a099cfba0df853eae9bf18abbb28ee4a1800e4bde4dc758f466c0dd8863f8bc5",
+    "edits": [
+      [
+        1309,
+        44,
+        "1,0,0,0,1033);\nversion.setProductVersion(1,0"
+      ],
+      [
+        1436,
+        159,
+        "Zeta Space | Direct3D 12',ProductName:'Zeta Space',OriginalFilename:'Zeta-Space.exe',\n  InternalName:'Zeta Space',CompanyName:'ZetaOvO',LegalCopyright:'Zeta Space by ZetaOvO | wjm-space by wjmdd"
+      ],
+      [
+        2321,
+        41,
+        "Zeta-Space.exe');\nconsole.log('Built Zeta-S"
+      ]
+    ]
+  },
+  "runtime/package-lock.json": {
+    "before": "6874e5ee46e5eac5baeb2065575516012f32a54497102f9d9985e19553c48a99",
+    "after": "dbfc71c8b9c22922c7951a5f05865df1b044ae966dc8a63234e9d0523aa68bbb",
+    "edits": [
+      [
+        13,
+        37,
+        "zeta-space-runtime\",\n  \"version\": \"1.0"
+      ],
+      [
+        140,
+        41,
+        "zeta-space-runtime\",\n      \"version\": \"1.0"
+      ]
+    ]
+  },
+  "runtime/package.json": {
+    "before": "9560885f8c4fdef2633dc886984c217f7cbb02c4ea89965c754a1f3cdf750921",
+    "after": "f2da94fc80020fdebb3bfb4c7ea33e651d571ef4074d6ffa86d53acf14d94ca3",
+    "edits": [
+      [
+        9,
+        48,
+        "zeta-space-runtime\",\"private\":true,\"version\":\"1.0"
+      ]
+    ]
+  },
+  "runtime/presentation.mjs": {
+    "before": "fc66fbd7d8db555e8308e2ac1b83c92e10fe5ca99b9e4f085b6429888bd67d6d",
+    "after": "3d56c5645c2604cc983df3400423964c9d28da2c777a572d31883f00870289a6",
+    "edits": [
+      [
+        15,
+        13,
+        "stats,directRequested,directNR"
+      ],
+      [
+        94,
+        8,
+        ""
+      ],
+      [
+        992,
+        118,
+        "// Keep Dawn's device and queue native. Install the NGX add-on before\n    // screen(0) initializes Streamline and creates the first DLSS feature.\n    const enabled=!process.argv.includes('--no-dlss5');\n    const external=process.argv.includes('--scene-nr');\n    const double=process.argv.includes('--nr-double');\n    if(directRequested){\n      try{\n        if(!directNR)throw Error('Missing GPU module');\n        const {SceneGPU}=await import('./nr-gpu.mjs');\n        const forced=process.argv.includes('--nr-gpu');\n        this.nr=new SceneGPU(forced?(double?2:1):this.options.nrLayers,forced?0:this.options.nrResolution);\n      }catch(error){this.nrError=error;console.warn('[SceneGPU] disabled',error.message)}\n    }else if(enabled&&(external||double)){\n      try{const {SceneNR}=await import('./scene-nr.mjs');this.nr=new SceneNR()}\n      catch(error){this.nrError=error;console.warn('[SceneNR] disabled',error.message)}\n    }\n    if(enabled&&!directRequested&&(!external||double)){\n      const {prepareNR}=await import('./dlss5.mjs');\n      try{this.renodx=prepareNR()}\n      catch(error){console.warn('[RenoDX] Optional integration unavailable:',error.message)}\n      if(!this.renodx&&double)console.warn('[SceneNR] First layer unavailable, running external NR only');\n    }\n    // SL accepts one swapchain. Complete the independent event surface before slInit.\n    if(this.renodx){\n      try{\n        const {createFrameEvents}=await import('./nr-events.mjs');\n        this.ticker=createFrameEvents(this.renodx,adapter.info.description);\n        this.ticks=0;\n        console.log('[RenoDX] D3D12 frame notifications ready');\n      }catch(error){console.warn('[RenoDX] Frame notifications unavailable, NR unreliable:',error.message)}\n      if(!this.ticker&&double)console.warn('[SceneNR] No verified first layer');\n    }\n    try{this.state=screen(0,{width:win.innerWidth,height:win.innerHeight,quality,frames,debug,log:join(root,'graphics.log')})}\n    catch(error){this.ticker?.close();throw error}"
+      ],
+      [
+        1430,
+        0,
+        "  nrInfo(){\n    const nr=this.nr;\n    if(this.nrError)return this.renodx?'外部 NR 异常   /   仅保留 RenoDX':'NR 不可用   /   已回退';\n    if(directNR&&nr){\n      if(!nr.layers)return 'NR 关    [F10] 切换';\n      if(!this.state.quality)return 'NR 待机    请开启 DLSS 超分';\n      return 'NR '+(nr.layers===2?'双层':'单层')+'    '+(nr.haveTarget?nr.src.width+'×'+nr.src.height:'准备中')+'    [F10] 切换';\n    }\n    if(nr)return (this.ticker?'RenoDX + ':'')+'外部 NR  '+(nr.h?nr.h+'p':'准备中')+(nr.pipelined?'  异步':'  同步');\n    if(this.renodx)return this.tickError||!this.ticker?'RenoDX 帧通知异常':this.state.quality?'RenoDX    帧通知 '+this.ticks:'RenoDX 待机    请开启 DLSS 超分';\n    return process.argv.includes('--no-dlss5')?'NR 关':'';\n  }\n"
+      ],
+      [
+        1488,
+        0,
+        "    if(this.nr)this.nr.haveTarget=false;\n"
+      ],
+      [
+        1665,
+        0,
+        "    this.resetNR=true;\n"
+      ],
+      [
+        1785,
+        0,
+        "    if(directNR)this.nr?.prepare();\n"
+      ],
+      [
+        2988,
+        0,
+        "if(this.nr){\n      this.velocity=velocity;this.resetNR||=!frame.valid;\n      if(directNR&&!drawn){this.nr.haveTarget=false;this.resetNR=true}\n    }\n    this.drawn=drawn;"
+      ],
+      [
+        3722,
+        11,
+        "if(this.nr&&this.resolved&&texture&&ready&&(!directNR||this.drawn&&(this.nr.layers||this.nextCapture)))return this.processScene(texture,frameNo);\n    this.paint(this.nr?.haveTarget&&ready&&!this.resolved?this.nr.target:"
+      ],
+      [
+        3761,
+        83,
+        "async processScene(texture,frameNo){\n    let result=texture;\n    const capture=this.nextCapture,reset=this.resetNR;\n    this.resetNR=false;\n    try{result=await this.nr.processFrame(this.device,texture,()=>capture?.path,this.velocity,reset)}\n    catch(e){\n      this.nrError=e;console.warn(directNR?'[SceneGPU] disabled':'[SceneNR] disabled',e);\n      this.nr?.stop();this.nr=null;this.ui?.toast?.('NR 处理未完成，已回退。请查看日志',5000);\n    }\n    if(this.initialized)this.paint(result,performance.now(),frameNo,capture);\n  }\n  paint(texture,now=performance.now(),frameNo=0,capture=this.nextCapture){"
+      ],
+      [
+        4040,
+        0,
+        "    if(this.ticker&&this.resolved&&!this.tickError){\n      try{this.ticker.tick();this.ticks++}\n      catch(error){this.tickError=error;console.warn('[RenoDX] Frame notifications stopped:',error.message)}\n    }\n"
+      ],
+      [
+        4472,
+        0,
+        "    this.nr?.stop();\n    if(this.ticker){this.ticker.close();console.log('[RenoDX] notified frames',this.ticks)}\n"
+      ]
+    ]
+  },
+  "runtime/sea.cjs": {
+    "before": "966fe6b7f75fcfe603ce4ff9ce69e34b145ce263696eb75d3e9d4773e067c4cf",
+    "after": "cbdeea56194de8e98b0508968e957581c66ffe9bc64f153aa5677dc169df38a0",
+    "edits": [
+      [
+        28,
+        5,
+        "Zeta-S"
+      ],
+      [
+        747,
+        5,
+        "Zeta S"
+      ]
+    ]
+  },
+  "tools/build.ps1": {
+    "before": "cd8145ab7c7e930a184430fc51243828b15cd9c1e40f96415e902a9cba7be807",
+    "after": "421116c6fe5daf083b7ffd77c601d6f2ea198edb71021c8c3f94a67bc2181ac0",
+    "edits": [
+      [
+        3695,
+        172,
+        "# Local builds never upload artifacts.\nWrite-Output 'Built Zeta-S"
+      ]
+    ]
+  },
+  "tools/direct.cmd": {
+    "before": "2fa30d6022c8d5218086bbd0851cba5d313ba06cb162e0bd1314f807c021bf53",
+    "after": "2943015d0aee1f86e57f070e9b970e1b86f5dcc85c732e0672d7a790f569d649",
+    "edits": [
+      [
+        1621,
+        166,
+        "set module=wjm\nif /I \"%1\"==\"nr\" (\n    set module=wjm-nr\n    set flags=%flags% /DWJM_NR /I.build\\sdk\\external\\ngx-sdk\\include\n)\ncl /LD %flags% platform\\host-imports.cpp platform\\direct.cpp /Fe:.build\\%module%.node /link /OPT:REF /OPT:ICF /DYNAMICBASE /NXCOMPAT /DELAYLOAD:NODE.EXE /IMPLIB:.build\\%module%"
+      ],
+      [
+        1898,
+        30,
+        "%module%.node runtime\\%module%.node >nul\nif errorlevel 1 exit /b 1"
+      ]
+    ]
+  },
+  "tools/package.mjs": {
+    "before": "8b670101dd2dd5760315cdddf3763efd48ce52e969fdadf89da6acfd379d77ac",
+    "after": "e480d0ceea85e28c196c14b53e91ff3056bf8354434314c71cf4d50f6883e253",
+    "edits": [
+      [
+        426,
+        91,
+        "project=fileURLToPath(new URL('../',import.meta.url));\nconst local=process.argv.includes('--local-nr');\nassert(!local||!process.env.GITHUB_ACTIONS,'Local NR build is for offline use only');\nconst base=project;\nconst out=join(project,'dist',local?'Zeta-Space-nr':'Zeta-Space');\nconst extras=local?['runtime/wjm-nr.node','nvngx_dlssnr.dll','DLSS5使用说明.md']:[]"
+      ],
+      [
+        621,
+        5,
+        "Zeta-S"
+      ],
+      [
+        1007,
+        6,
+        "...extras,'Zeta-S"
+      ],
+      [
+        2785,
+        5,
+        "Zeta-S"
+      ],
+      [
+        4303,
+        4,
+        "project"
+      ],
+      [
+        5322,
+        91,
+        "...extras,'Zeta-Space.exe',...rootDlls,'runtime/wjm.node','docs/ASSETS.md'])assert(used.has(name),name);\nif(local)assert.equal(used.get('nvngx_dlssnr.dll').sha256,'e16bcf15e16e13f527491cdf7845b2fe6521a738d8f7c9c721866a8496e1fc8e'"
+      ]
+    ]
+  }
+}

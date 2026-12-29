@@ -1,0 +1,110 @@
+[
+  {
+    "file": "exe-ZetaMenu1-canopy.png",
+    "layers": 1,
+    "edited": 7.29761,
+    "editedOnScreen": 7.29761,
+    "pixelsWithUI": 0,
+    "gpuMismatch": 0,
+    "cpuSourceError": 7.29761,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 0,
+    "maximumChannelError": 0
+  },
+  {
+    "file": "exe-ZetaMenu1-canopy-play.png",
+    "layers": 1,
+    "edited": 6.50101,
+    "editedOnScreen": 5.92671,
+    "pixelsWithUI": 537035,
+    "gpuMismatch": 0,
+    "cpuSourceError": 5.92399,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 42907,
+    "maximumChannelError": 1
+  },
+  {
+    "file": "exe-ZetaMenu1-single.png",
+    "layers": 1,
+    "edited": 7.73144,
+    "editedOnScreen": 2.62729,
+    "pixelsWithUI": 2073600,
+    "gpuMismatch": 0,
+    "cpuSourceError": 2.62624,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 183774,
+    "maximumChannelError": 1
+  },
+  {
+    "file": "exe-ZetaMenu1-off.png",
+    "layers": 0,
+    "edited": 0.0,
+    "editedOnScreen": 0.0,
+    "pixelsWithUI": 2073600,
+    "gpuMismatch": 0,
+    "cpuSourceError": 0.03053,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 183138,
+    "maximumChannelError": 1
+  },
+  {
+    "file": "exe-ZetaMenu1-on.png",
+    "layers": 1,
+    "edited": 7.63795,
+    "editedOnScreen": 2.62893,
+    "pixelsWithUI": 2073600,
+    "gpuMismatch": 0,
+    "cpuSourceError": 2.6279,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 181742,
+    "maximumChannelError": 1
+  },
+  {
+    "file": "exe-ZetaMenu1-fast.png",
+    "layers": 1,
+    "edited": 7.55371,
+    "editedOnScreen": 2.61168,
+    "pixelsWithUI": 2073600,
+    "gpuMismatch": 0,
+    "cpuSourceError": 2.61119,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 186555,
+    "maximumChannelError": 1
+  },
+  {
+    "file": "exe-ZetaMenu1-double.png",
+    "layers": 2,
+    "edited": 14.72428,
+    "editedOnScreen": 5.04945,
+    "pixelsWithUI": 2073600,
+    "gpuMismatch": 0,
+    "cpuSourceError": 5.04765,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 186339,
+    "maximumChannelError": 1
+  },
+  {
+    "file": "exe-ZetaMenu1-hotOff.png",
+    "layers": 0,
+    "edited": 0.0,
+    "editedOnScreen": 0.0,
+    "pixelsWithUI": 2073600,
+    "gpuMismatch": 0,
+    "cpuSourceError": 0.03056,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 183426,
+    "maximumChannelError": 1
+  },
+  {
+    "file": "exe-ZetaMenu1-hotDouble.png",
+    "layers": 2,
+    "edited": 14.72057,
+    "editedOnScreen": 4.99945,
+    "pixelsWithUI": 2073600,
+    "gpuMismatch": 0,
+    "cpuSourceError": 4.99782,
+    "outsideMismatch": 0,
+    "mismatchedPixels": 186304,
+    "maximumChannelError": 1
+  }
+]

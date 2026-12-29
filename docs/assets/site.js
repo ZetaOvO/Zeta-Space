@@ -183,12 +183,14 @@
     });
 
     Array.prototype.forEach.call(root.querySelectorAll('a[href]'), function (a) { rewriteLink(a, lang); });
-    Array.prototype.forEach.call(root.querySelectorAll('img[src]'), function (img) {
+    Array.prototype.forEach.call(root.querySelectorAll('img[src]'), function (img, index) {
       var src = img.getAttribute('src') || '';
       if (/^(https?:|data:)/i.test(src) || src.indexOf('//') === 0) return;
       img.setAttribute('src', new URL(src, CONTENT_BASE).href);
-      img.setAttribute('loading', 'lazy');
       img.setAttribute('decoding', 'async');
+      // The first image is the hero banner: load it right away, defer the rest.
+      if (index === 0) img.setAttribute('fetchpriority', 'high');
+      else img.setAttribute('loading', 'lazy');
     });
     // Wide tables scroll sideways instead of being squeezed on phones.
     Array.prototype.forEach.call(root.querySelectorAll('table'), function (table) {

@@ -1,4 +1,5 @@
-![Zeta Space · 湿地日出，实时单层画面](gallery/cover.webp)
+![Zeta Space](gallery/title.webp)
+
 
 # Zeta Space
 
@@ -6,37 +7,17 @@
 
 **[下载 Windows 安装器 · 64 KiB](https://github.com/ZetaOvO/Zeta-Space/releases/download/v1.0.0/Zeta-Space-Setup.zip)**　·　[安装指南](INSTALL.md)　·　[画质设置](DLSS5使用说明.md)　·　[适配手记](ADAPTATION.md)
 
-> Windows 64 位 · 首次安装会联网下载游戏资源和编译工具，请预留至少 12 GB。体验图中的神经渲染需要自行提供有权使用的 `nvngx_dlssnr.dll`，安装器不会下载这个文件。
+> Windows 64 位 · 首次安装会联网下载游戏资源和编译工具，请预留至少 12 GB。启用神经渲染需要自行提供有权使用的 `nvngx_dlssnr.dll`，安装器不会下载这个文件。
 
-## 实时单层能改变什么？
+## 实机对比
 
-飞船悬停在林冠上方约 120 米。看左下方连成一片的浅绿树叶，右图中叶簇之间多了细小的阴影。两张图取自**独立开启单层时的同一帧**，左侧是送入神经渲染前的画面，右侧是处理结果。
+| 关闭 | 单层 | 双层 |
+| :---: | :---: | :---: |
+| ![船舱 · 关闭](gallery/cabin-O.webp) | ![船舱 · 单层](gallery/cabin-S.webp) | ![船舱 · 双层](gallery/cabin-D.webp) |
+| ![林冠 · 关闭](gallery/canopy-play-O.webp) | ![林冠 · 单层](gallery/canopy-play-S.webp) | ![林冠 · 双层](gallery/canopy-play-D.webp) |
+| ![湿地 · 关闭](gallery/fen-O.webp) | ![湿地 · 单层](gallery/fen-S.webp) | ![湿地 · 双层](gallery/fen-D.webp) |
 
-![林冠第 422 帧，左为输入，右为实时单层输出](gallery/single.webp)
-
-## 再加一层会怎样？
-
-下面每排从左到右都是 **原始输入 → 第一层结果 → 第二层结果**。三个阶段取自双层模式下的同一帧，避免镜头移动干扰比较。点击图片可放大。
-
-### 船舱 · 木饰板与踏步灯
-
-![船舱第 657 帧，木饰板和阶梯的同帧三阶段对照](gallery/cabin.webp)
-
-门旁木板的明暗变化很明显。再看木板上的小标牌，第二层也会让字迹变软。
-
-### 森林上空 · 林冠与树影
-
-![森林第 372 帧，林冠的同帧三阶段对照](gallery/canopy.webp)
-
-沿着中间的暗色树冠看，两侧受光的叶片逐层变亮。喜欢柔和树影的话，可以先试单层。
-
-### 湿地地面 · 逆光与倒影
-
-![湿地第 754 帧，树干和水面倒影的同帧三阶段对照](gallery/fen.webp)
-
-留意树根下方的倒影和右侧水纹。第二层让亮暗交界更明显，岸边草叶的颜色也有变化。
-
-画面取自本项目适配过程中的实机测试，已裁切并压缩为 WebP。封面另加标题与渐变。原作 [Deep Space / Eray114514 及贡献者](https://github.com/Eray114514/Deep-Space)，Windows 移植 [wjm-space / wjmdd](https://github.com/wjmdd/wjm-space)。
+原作 [Deep Space / Eray114514 及贡献者](https://github.com/Eray114514/Deep-Space)，Windows 移植 [wjm-space / wjmdd](https://github.com/wjmdd/wjm-space)。
 
 ## 安装与游玩
 
@@ -44,9 +25,7 @@
 2. 阅读 [安装说明](INSTALL.md)，双击 `Install.cmd` 并按 Y。安装器从上游获取基础工程、场景和工具，在本机应用改动并编译。
 3. 完成后打开安装目录旁的 `Zeta-Space-Game`，运行 `Zeta-Space.exe`。
 
-| 主菜单 | 系统设置 |
-| --- | --- |
-| ![Zeta Space 主菜单](gallery/title.webp) | ![双层与 720p 上限选项](gallery/settings.webp) |
+![系统设置](gallery/settings.webp)
 
 在主菜单打开「系统设置」，飞行中按 **Esc** 也能调整。启用 DLSS 超分后，按 **F10** 循环切换关闭、单层、双层，按 **F2** 确认当前生效的档位和处理尺寸。显存吃紧时先试单层和 720p 上限，界面仍保持原来的输出分辨率。
 

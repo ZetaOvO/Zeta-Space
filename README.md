@@ -5,7 +5,7 @@
 
 驾驶飞船掠过森林，降落在湿地，步行探索星球。Zeta Space 为 Deep Space 加入了可在游戏中切换的 DLSS 5 单层和双层画质选项。
 
-**[下载 Windows 安装器 · 64 KiB](https://github.com/ZetaOvO/Zeta-Space/releases/download/v1.0.0/Zeta-Space-Setup.zip)**　·　[安装指南](INSTALL.md)　·　[画质设置](DLSS5使用说明.md)　·　[适配手记](ADAPTATION.md)
+**[下载 Windows 安装器 · 64 KiB](https://github.com/ZetaOvO/Zeta-Space/releases/download/v1.0.0/Zeta-Space-Setup.zip)**　·　[安装指南](INSTALL.md)　·　[画质设置](DLSS5使用说明.md)　·　[技术路线](TECHNICAL.md)　·　[适配手记](ADAPTATION.md)
 
 > Windows 64 位 · 首次安装会联网下载游戏资源和编译工具，请预留至少 12 GB。启用神经渲染需要自行提供有权使用的 `nvngx_dlssnr.dll`，安装器不会下载这个文件。
 

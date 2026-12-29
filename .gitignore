@@ -2,9 +2,10 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/TECHNICAL.md
 !/ADAPTATION.md
 !/SCOPE.md
-!/DLSS5使用说明.md
+!/DLSS5浣跨敤璇存槑.md
 !/measurements.json
 !/changes.json
 !/assemble.py

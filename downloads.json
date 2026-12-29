@@ -1,0 +1,49 @@
+{
+  "CRT.Headers.base.vsix": [
+    "https://download.visualstudio.microsoft.com/download/pr/c610cd8c-801b-44b8-a80a-82cc382aeb43/852382a9aa73502b7849c1bcadfb603ba7175c4e8b60e6aba03c7de711d4ece5/Microsoft.VC.14.44.17.14.CRT.Headers.base.vsix",
+    "852382a9aa73502b7849c1bcadfb603ba7175c4e8b60e6aba03c7de711d4ece5"
+  ],
+  "CRT.x64.Desktop.base.vsix": [
+    "https://download.visualstudio.microsoft.com/download/pr/67cf767c-5e71-47c2-a54a-cd5631e28942/f01f701a7bcd9587a340898c851424f6a52bb913a70c185ff0d5bf0288c5831a/Microsoft.VC.14.44.17.14.CRT.x64.Desktop.base.vsix",
+    "f01f701a7bcd9587a340898c851424f6a52bb913a70c185ff0d5bf0288c5831a"
+  ],
+  "CRT.x64.Store.base.vsix": [
+    "https://download.visualstudio.microsoft.com/download/pr/67cf767c-5e71-47c2-a54a-cd5631e28942/9135b03c0df53c7a0aa9bef7230a1c2ff4263a0ee7baa7e419d034f484f6bb56/Microsoft.VC.14.44.17.14.CRT.x64.Store.base.vsix",
+    "9135b03c0df53c7a0aa9bef7230a1c2ff4263a0ee7baa7e419d034f484f6bb56"
+  ],
+  "Tools.HostX64.TargetX64.base.vsix": [
+    "https://download.visualstudio.microsoft.com/download/pr/68398668-2749-47a9-a7be-0f777acfa4bf/fb0eb9097fcac86ae264917fa543aecb6ab88c6656f29d912de56bfde802c541/Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.base.vsix",
+    "fb0eb9097fcac86ae264917fa543aecb6ab88c6656f29d912de56bfde802c541"
+  ],
+  "Tools.HostX64.TargetX64.Res.base.vsix": [
+    "https://download.visualstudio.microsoft.com/download/pr/68398668-2749-47a9-a7be-0f777acfa4bf/aa79883c5534acad5f506f66a6e4f40c0a1f89b6867c3733d82583c34d7f0b30/Microsoft.VC.14.44.17.14.Tools.HostX64.TargetX64.Res.base.enu.vsix",
+    "aa79883c5534acad5f506f66a6e4f40c0a1f89b6867c3733d82583c34d7f0b30"
+  ],
+  "microsoft.windows.sdk.cpp.nupkg": [
+    "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp/10.0.26100.9457/microsoft.windows.sdk.cpp.10.0.26100.9457.nupkg",
+    "1c8b332abba402808880ddba4d70e663f834ded44cf4771a2c191e9485e7cdcd"
+  ],
+  "microsoft.windows.sdk.cpp.x64.nupkg": [
+    "https://api.nuget.org/v3-flatcontainer/microsoft.windows.sdk.cpp.x64/10.0.26100.9457/microsoft.windows.sdk.cpp.x64.10.0.26100.9457.nupkg",
+    "52bd17c63d3b6d268f385c358f34d0eb595b9c1deb3273855abd2ec5c095d132"
+  ],
+  "dawn.tar.gz": [
+    "https://github.com/google/dawn/releases/download/v20261225.195847/Dawn-2dbf4a96a139011949c7c57d096c4302482131f5-windows-latest-Release.tar.gz",
+    "a986598d238df113ccbce2101ba32a7106398a98bcecb7457f4e4f05bf127359",
+    "https://api.github.com/repos/google/dawn/releases/assets/945324119"
+  ],
+  "streamline.zip": [
+    "https://github.com/NVIDIA-RTX/Streamline/releases/download/v2.14.16/streamline-sdk-v2.14.16.zip",
+    "32041e51db0cab709a271b72a352281b690c2abbd669a827809401a5dd23956b",
+    "https://api.github.com/repos/NVIDIA-RTX/Streamline/releases/assets/647782879"
+  ],
+  "git.zip": [
+    "https://github.com/git-for-windows/git/releases/download/v2.56.1.windows.2/MinGit-2.56.1.2-64-bit.zip",
+    "e9a9cad9be796c049d2bf709aadb728d85615011675b8e0c67548bda66f30d28",
+    "https://api.github.com/repos/git-for-windows/git/releases/assets/813861615"
+  ],
+  "node.zip": [
+    "https://nodejs.org/dist/v24.16.0/node-v24.16.0-win-x64.zip",
+    "edaca9bd58ec8e92037dac4e877d52f6b8f430b81c18b57e264b4e2fb111cd56"
+  ]
+}

@@ -17,3 +17,8 @@
 !/overlay/runtime/*.mjs
 !/overlay/tests/
 !/overlay/tests/*.mjs
+!/Install.cmd
+!/install.py
+!/assets.json
+!/downloads.json
+!/INSTALL.md

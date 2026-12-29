@@ -1,14 +1,13 @@
 /* Zeta Space docs: language detection, manual switching and Markdown rendering.
-   No build step: the page reads the Markdown files straight from this repository. */
+   Everything is served from this site's own origin: Markdown and screenshots come from
+   content/ (kept in sync by docs/sync-content.mjs), Mermaid is loaded on demand. */
 (function () {
   'use strict';
 
   var REPO = 'https://github.com/ZetaOvO/Zeta-Space';
   var BRANCH = 'main';
-  var DEFAULT_RAW = 'https://raw.githubusercontent.com/ZetaOvO/Zeta-Space/' + BRANCH + '/';
   var STORAGE_KEY = 'zeta-space:lang';
   var DEFAULT_LANG = 'en';
-  var MERMAID_URL = 'https://cdn.jsdelivr.net/npm/mermaid@11.17.2/dist/mermaid.esm.min.mjs';
 
   var DOCS = [
     { id: 'readme', zh: 'README.md', en: 'README.en.md', title: { zh: '首页', en: 'Home' } },
@@ -111,15 +110,9 @@
   var switcher = document.querySelector('[data-lang-switch]');
   var brand = document.querySelector('[data-doc-home]');
 
-  // Production reads the Markdown from raw.githubusercontent.com. For local preview over
-  // http://localhost the repository root is assumed (override with ?raw=<path or URL>).
-  var isLocalHttp = location.protocol === 'http:' && (location.hostname === 'localhost' || location.hostname === '127.0.0.1');
-  var rawParam = new URLSearchParams(location.search).get('raw');
-  var RAW_BASE = DEFAULT_RAW;
-  if (isLocalHttp) {
-    try { RAW_BASE = rawParam ? new URL(rawParam, location.href).href : location.origin + '/'; } catch (e) {}
-  }
-  if (RAW_BASE.slice(-1) !== '/') RAW_BASE += '/';
+  // Same-origin copies of the Markdown files and screenshots (see docs/sync-content.mjs).
+  var CONTENT_BASE = new URL('content/', location.href).href;
+  var MERMAID_SRC = new URL('assets/mermaid.min.js', location.href).href;
 
   var state = { lang: DEFAULT_LANG, pinned: false, doc: DOCS[0] };
   var cache = Object.create(null);
@@ -136,7 +129,7 @@
 
   function loadMarkdown(file) {
     if (!cache[file]) {
-      cache[file] = fetch(new URL(file, RAW_BASE).href, { cache: 'no-cache' }).then(function (res) {
+      cache[file] = fetch(new URL(file, CONTENT_BASE).href, { cache: 'no-cache' }).then(function (res) {
         if (!res.ok) throw new Error('HTTP ' + res.status);
         return res.text();
       });
@@ -193,7 +186,7 @@
     Array.prototype.forEach.call(root.querySelectorAll('img[src]'), function (img) {
       var src = img.getAttribute('src') || '';
       if (/^(https?:|data:)/i.test(src) || src.indexOf('//') === 0) return;
-      img.setAttribute('src', new URL(src, RAW_BASE).href);
+      img.setAttribute('src', new URL(src, CONTENT_BASE).href);
       img.setAttribute('loading', 'lazy');
       img.setAttribute('decoding', 'async');
     });
@@ -303,14 +296,27 @@
       code.parentNode.replaceWith(pre);
       return pre;
     });
-    if (!mermaidLoading) mermaidLoading = import(MERMAID_URL).then(function (m) { return m.default || m; });
-    mermaidLoading.then(function (mermaid) {
+    loadMermaid().then(function (mermaid) {
       mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'default' });
       return mermaid.run({ nodes: targets, suppressErrors: true });
     }).catch(function () {
-      // Offline or blocked CDN: keep the readable definition text in the dashed box.
+      // Diagram library unavailable: keep the readable definition text in the dashed box.
       targets.forEach(function (pre) { pre.setAttribute('data-fallback', 'true'); });
     });
+  }
+
+  // Mermaid (about 2.6 MB) is only downloaded on pages that actually contain a diagram.
+  function loadMermaid() {
+    if (!mermaidLoading) {
+      mermaidLoading = new Promise(function (resolve, reject) {
+        var script = document.createElement('script');
+        script.src = MERMAID_SRC;
+        script.onload = function () { window.mermaid ? resolve(window.mermaid) : reject(new Error('mermaid missing')); };
+        script.onerror = function () { mermaidLoading = null; script.remove(); reject(new Error('mermaid failed to load')); };
+        document.head.appendChild(script);
+      });
+    }
+    return mermaidLoading;
   }
 
   function setLanguage(lang, pin) {

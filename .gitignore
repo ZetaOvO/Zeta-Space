@@ -22,3 +22,5 @@
 !/assets.json
 !/downloads.json
 !/INSTALL.md
+!/gallery/
+!/gallery/*.webp

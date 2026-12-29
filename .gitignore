@@ -2,10 +2,15 @@
 !/.gitignore
 !/.gitattributes
 !/README.md
+!/README.en.md
 !/TECHNICAL.md
+!/TECHNICAL.en.md
 !/ADAPTATION.md
+!/ADAPTATION.en.md
 !/SCOPE.md
-!/DLSS5浣跨敤璇存槑.md
+!/SCOPE.en.md
+!/DLSS5使用说明.md
+!/DLSS5-GUIDE.en.md
 !/measurements.json
 !/changes.json
 !/assemble.py
@@ -23,5 +28,8 @@
 !/assets.json
 !/downloads.json
 !/INSTALL.md
+!/INSTALL.en.md
 !/gallery/
 !/gallery/*.webp
+!/docs/
+!/docs/**

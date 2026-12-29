@@ -1,5 +1,7 @@
 # 技术路线
 
+**简体中文** · [English](TECHNICAL.en.md)
+
 [返回首页](README.md) · [适配手记](ADAPTATION.md) · [实测数据](measurements.json)
 
 Zeta Space 把神经渲染（NR）接在游戏完成超分和调色之后。这样，飞船、植被和水面能一起参与处理，仪表、菜单和文字仍由游戏按屏幕分辨率绘制。
